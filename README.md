@@ -215,6 +215,6 @@ This project demonstrates:
 
 ## 👨‍💻 Author
 
-Hari Pranav
+Puli Tejaswi
 
 Built as a practical RAG application using Groq, FAISS, Sentence Transformers, and Streamlit.
