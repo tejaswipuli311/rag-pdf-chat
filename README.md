@@ -2,6 +2,14 @@
 
 A Retrieval-Augmented Generation (RAG) application that allows users to upload PDF documents and chat with them using Large Language Models. The project uses local embeddings, FAISS vector search, and Groq LLMs to provide accurate answers grounded in the uploaded documents.
 
+## 🌐 Live Demo
+
+[Open the app](https://rag-pdf-chat-project.streamlit.app/)
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rag-pdf-chat-project.streamlit.app/)
+
+> The app may take a minute to wake up if it has been idle.
+
 ## 🚀 Features
 
 * Upload and manage PDF documents
@@ -11,7 +19,7 @@ A Retrieval-Augmented Generation (RAG) application that allows users to upload P
 * Groq-powered answer generation
 * Streamlit-based interactive chat interface
 * Source attribution for retrieved answers
-* Fully local retrieval pipeline
+* Fully local retrieval pipeline (only answer generation calls the Groq API)
 
 ---
 
@@ -63,14 +71,14 @@ Final Answer
 | Embeddings     | Sentence Transformers |
 | Vector Search  | FAISS                 |
 | PDF Processing | PyPDF                 |
-| Language       | Python                |
+| Language       | Python 3.11           |
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-rag-project/
+rag-pdf-chat/
 │
 ├── app.py                # Streamlit UI
 ├── config.py             # Configuration and environment variables
@@ -80,7 +88,6 @@ rag-project/
 ├── rag_pipeline.py       # Retrieval-Augmented Generation pipeline
 ├── vector_store.py       # FAISS indexing and search
 ├── requirements.txt
-├── .env.example
 │
 └── data/
     ├── pdfs/             # Uploaded PDF files
@@ -89,13 +96,27 @@ rag-project/
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Configuration
+
+| Setting         | Value              |
+| --------------- | ------------------ |
+| Embedding model | all-MiniLM-L6-v2   |
+| Chunk size      | 800 characters     |
+| Chunk overlap   | 100 characters     |
+| Top K retrieval | 4 chunks           |
+| LLM provider    | Groq               |
+
+These values can be changed in `config.py`.
+
+---
+
+## 💻 Installation
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd rag-project
+git clone https://github.com/tejaswipuli311/rag-pdf-chat.git
+cd rag-pdf-chat
 ```
 
 ### 2. Create Virtual Environment
@@ -128,12 +149,14 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root (this file is ignored by Git and must never be uploaded).
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-20b
 ```
+
+`GROQ_MODEL` is optional. You can use any model available on your Groq account, for example `llama-3.3-70b-versatile`.
 
 Get a free API key from:
 
@@ -162,15 +185,35 @@ This will:
 * Generate embeddings
 * Store vectors in FAISS
 
+You can also upload PDFs and rebuild the index from the app sidebar.
+
 ---
 
 ## 💬 Run the Application
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Open the URL shown in your terminal.
+Open the URL shown in your terminal (usually http://localhost:8501).
+
+---
+
+## ☁️ Deployment (Streamlit Community Cloud)
+
+1. Push the project to GitHub (make sure `.env` is not included).
+2. Go to [share.streamlit.io](https://share.streamlit.io) and create a new app from this repository.
+3. Set the branch to `main` and the main file path to `app.py`. Choose Python 3.11.
+4. In **Advanced settings → Secrets**, add:
+
+```toml
+GROQ_API_KEY = "your_groq_api_key"
+GROQ_MODEL = "openai/gpt-oss-20b"
+```
+
+5. Click **Deploy**.
+
+**Note:** files uploaded through the app on the cloud are temporary and are lost when the app restarts. The documents and index committed in `data/` are used as the starting knowledge base.
 
 ---
 
@@ -210,11 +253,14 @@ This project demonstrates:
 * Prompt Engineering
 * Streamlit Application Development
 * LLM Integration using APIs
+* Cloud Deployment with Streamlit Community Cloud
 
 ---
 
 ## 👨‍💻 Author
 
-Puli Tejaswi
+**Puli Tejaswi**
+
+* GitHub: [tejaswipuli311](https://github.com/tejaswipuli311)
 
 Built as a practical RAG application using Groq, FAISS, Sentence Transformers, and Streamlit.
